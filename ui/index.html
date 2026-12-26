@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闪动校园 · 外壳</title>
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot" id="dot"></span>
+    <b>闪动校园 · 外壳</b>
+    <span class="ver" id="ver">v-</span>
+  </div>
+  <div class="meta">
+    <span id="adapterName" class="tag">demo</span>
+    <span id="runFlag" class="tag weak">空闲</span>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- 左：配置 + 跑批 -->
+  <section class="col">
+    <div class="card">
+      <div class="cardHead"><h2>连接配置</h2><span class="hint">签名从适配器取</span></div>
+      <div class="field">
+        <label>服务端基址</label>
+        <input id="baseUrl" placeholder="https://your-host/run-front">
+      </div>
+      <div class="field two">
+        <div>
+          <label>签名适配器</label>
+          <select id="adapterSel"></select>
+        </div>
+        <div>
+          <label>登录 token</label>
+          <input id="token" placeholder="登录后拿到的 token">
+        </div>
+      </div>
+      <details class="adv">
+        <summary>公共参数常量（换版本时整组改）</summary>
+        <div class="field two">
+          <div><label>appVersion</label><input id="appVersion" value="8.8.8"></div>
+          <div><label>buildVersion</label><input id="buildVersion" value="26122510"></div>
+        </div>
+        <div class="field two">
+          <div><label>appCode</label><input id="appCode" value="SD001"></div>
+          <div><label>fieldSeed</label><input id="fieldSeed" value="F44B0282BEA83557"></div>
+        </div>
+        <div class="field two">
+          <div><label>h</label><input id="h" value="huachenjie"></div>
+          <div><label>schoolId</label><input id="schoolId" placeholder="学校编号"></div>
+        </div>
+      </details>
+      <div class="row">
+        <button id="saveCfg" class="primary">保存配置</button>
+        <span id="cfgMsg" class="msg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>链路跑批</h2><span class="hint">顺序与真实链路一致</span></div>
+      <div class="field two">
+        <div><label>planId</label><input id="planId" placeholder="计划编号，可空"></div>
+        <div class="chk"><label><input type="checkbox" id="locked"> 计划启用 lockedResult</label></div>
+      </div>
+      <div class="row">
+        <button id="startJob" class="primary">开始跑一遍</button>
+        <button id="refreshJob" class="ghost">刷新</button>
+      </div>
+      <div class="bar"><div class="barIn" id="barIn"></div></div>
+      <div id="jobLog" class="log"></div>
+    </div>
+  </section>
+
+  <!-- 右：试打 + 报文日志 -->
+  <section class="col">
+    <div class="card">
+      <div class="cardHead"><h2>单接口试打</h2><span class="hint">看清签名输入再填实现</span></div>
+      <div class="field two">
+        <div><label>接口路径</label><input id="path" value="common/getConfig"></div>
+        <div><label>runRecordCode（可空）</label><input id="runCode" placeholder="带上才有 ext"></div>
+      </div>
+      <div class="field">
+        <label>报文体</label>
+        <textarea id="body" rows="6" spellcheck="false">{}</textarea>
+      </div>
+      <div class="row">
+        <button id="doAction" class="primary">发一次</button>
+        <span id="actMsg" class="msg"></span>
+      </div>
+      <pre id="actOut" class="out">等待请求</pre>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>报文日志</h2>
+        <span class="hint"><a href="#" id="clrLog">清空</a></span>
+      </div>
+      <div id="logList" class="log big"></div>
+    </div>
+  </section>
+</main>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>
