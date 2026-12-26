@@ -48,7 +48,7 @@
 
 - 协议常量默认按 `8.8.8` 填：`appVersion 8.8.8`、`buildVersion 26122510`、`appCode SD001`、`fieldSeed F44B0282BEA83557`、`h huachenjie`
 - `8.8.1`（`buildVersion 26102914`）与 `8.8.8` 的端点、字段、签名调用链一致，换版本改「公共参数常量」那一组即可
-- 端点的逐条清单与版本差异见 [ShandongSchool-Protocol](https://github.com/advice0922/ShandongSchool-Protocol)
+- 端点的逐条清单在 `core/endpoints.py` 的 `UPLOAD_SEQUENCE` 与函数表里，公共参数常量在 `core/session.py` 的 `field_seed` 一组
 
 ## 运行环境
 
